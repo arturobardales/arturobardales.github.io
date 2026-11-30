@@ -68,6 +68,8 @@ p { margin: 0; }
 .venue { font-style: italic; }
 .note { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); }
 .abstract { font-size: 1rem; color: var(--fg); margin-top: 0.15rem; }
+.talks { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.1rem; }
+.talks a { white-space: nowrap; }
 .tag { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 
 .rows { display: grid; gap: 0.7rem; }
@@ -113,7 +115,7 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
     <li>Statistical inference under dependence</li>
     <li>MCMC for random graph models</li>
     <li>Uncertainty quantification</li>
-    <li>Inference with machine-learned inputs</li>
+    <li>Inference with model-generated inputs</li>
     </ul>
   </section>
 
@@ -124,6 +126,7 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
         <a class="ptitle" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
         <span class="authors">with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, I. T. Elo, and R. Wong</span>
         <span class="note"><span class="venue">Alzheimer's &amp; Dementia: Behavior &amp; Socioeconomics of Aging</span></span>
+        <p class="talks">Poster: Gerontological Society of America Annual Meeting (YEAR)</p>
       </li>
     </ul>
   </section>
@@ -134,35 +137,27 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
       <li>
         <span class="ptitle">Collaboration Cycles: Evidence from the Federal Reserve</span>
         <span class="authors">with Anton Badev</span>
-        <p class="abstract">How does policy work shape research collaboration? Using a panel of Federal Reserve economists, we exploit the staggered timing of economists' first FOMC meetings in a difference-in-differences design and model how researchers divide time between projects and coauthors.</p>
+        <p class="abstract">How does research productivity respond to team size? How does the choice of team size respond to non-research shocks? We propose a model for how researchers allocate their research time budget for co-authored work. We explitily model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design, motivating a direct model of collaboration choice. We show our model has familiar asymptotic properties (normality and consistency).</p>
+        <p class="talks">Presented at: Econometric Society North American Summer Meeting (2026, <a href="slides/collab-nasm-2026.pdf">slides</a>) · Econometric Society European Summer Meeting (2026, by coauthor) · Network Science and Economics Conference (2026, <a href="slides/collab-netsci-2026.pdf">slides</a>) · Federal Reserve System RA Conference (2026, <a href="slides/collab-ra-conf-2026.pdf">slides</a>) · Federal Reserve Board Stress Testing Research Group (2026)</p>
       </li>
       <li>
         <span class="ptitle">Liquidity Topology of Payment Networks around Monetary Policy Events</span>
         <span class="authors">with Anton Badev</span>
+            <p class="abstract">How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.</p>
       </li>
       <li>
         <span class="ptitle">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
         <span class="authors">with Anton Badev and David Mills</span>
+          <p class="abstract">Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.</p>
       </li>
       <li>
         <span class="ptitle">From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration</span>
         <span class="authors">with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis</span>
+        <p class="talks">Presented at: Bank for International Settlements (Bis), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026) · Federal Reserve Stress Testing Program (2026, <a href="slides/measure-duration-ST-2026.pdf">slides</a> </p>
       </li>
     </ul>
   </section>
 
-  <section aria-labelledby="talks">
-    <h2 id="talks">Presentations</h2>
-    <div class="rows">
-      <div class="row"><span class="when">2026</span><div>Econometric Society North American Summer Meeting<br><span class="sub">Collaboration Cycles: Evidence from the Federal Reserve</span></div></div>
-      <div class="row"><span class="when">2026</span><div>Econometric Society European Summer Meeting<br><span class="sub">Collaboration Cycles (presented by coauthor)</span></div></div>
-      <div class="row"><span class="when">2026</span><div>Network Science and Economics Conference<br><span class="sub">Collaboration Cycles</span></div></div>
-      <div class="row"><span class="when">2026</span><div>Federal Reserve System RA Conference<br><span class="sub">Collaboration Cycles</span></div></div>
-      <div class="row"><span class="when">2026</span><div>Federal Reserve Board, Stress Testing Research Group<br><span class="sub">Collaboration Cycles</span></div></div>
-      <div class="row"><span class="when">2026</span><div>Basel Committee on Banking Supervision, internal conference<br><span class="sub">From Finding to Closure</span></div></div>
-      <div class="row"><span class="when">YEAR</span><div>Gerontological Society of America Annual Meeting (poster)<br><span class="sub">Cognitive Function Among Older Adults</span></div></div>
-    </div>
-  </section>
 
   <section aria-labelledby="wip">
     <h2 id="wip">Work in Progress</h2>
