@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arturo Bardales</title>
+<meta name="description" content="Arturo Bardales, research assistant at the Federal Reserve Board. Causal inference on networks, MCMC, and uncertainty quantification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: one narrow reading column; a round headshot beside the name; sections separated by quiet labels */
+:root {
+  --bg: #fbfcfd;
+  --fg: #16202a;
+  --muted: #5a6875;
+  --rule: #dfe5ea;
+  --accent: #1f5f7a;
+  --accent-soft: #e6f0f4;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+    --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+  --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 1.125rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3.5rem 4rem;
+}
+main { max-width: 40rem; margin: 0 auto; display: grid; gap: 2.75rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+header { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; }
+.photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; border: 1px solid var(--rule); }
+h1 { font-family: var(--sans); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0.3rem 0 0; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-family: var(--sans); font-size: 0.92rem; margin-top: -1.25rem; }
+.email { font-family: var(--mono); font-size: 0.88rem; color: var(--fg); user-select: all; }
+
+section { display: grid; gap: 0.9rem; }
+h2 {
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--muted); margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule);
+}
+p { margin: 0; }
+.interests { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0.2rem 0 0; }
+.interests li { font-family: var(--sans); font-size: 0.85rem; background: var(--accent-soft); color: var(--fg); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+.papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.35rem; }
+.papers li { display: grid; gap: 0.2rem; min-width: 0; }
+.ptitle { font-weight: 500; font-size: 1.12rem; line-height: 1.35; }
+.authors { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.venue { font-style: italic; }
+.note { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); }
+.abstract { font-size: 1rem; color: var(--fg); margin-top: 0.15rem; }
+.tag { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+.rows { display: grid; gap: 0.7rem; }
+.row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; min-width: 0; }
+.when { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+.row div { min-width: 0; }
+.sub { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+
+footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+@media (max-width: 520px) {
+  body { font-size: 1.05rem; padding-block: 2rem 3rem; }
+  h1 { font-size: 1.6rem; }
+  .photo { width: 88px; height: 88px; }
+  .row { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <img class="photo" src="headshot.jpg" alt="Arturo Bardales" width="112" height="112">
+    <div>
+      <h1>Arturo Bardales</h1>
+      <p class="role">Research Assistant, Federal Reserve Board</p>
+    </div>
+  </header>
+
+  <nav class="links" aria-label="Contact and links">
+    <span class="email">artbardale@gmail.com</span>
+    <a href="cv.pdf">CV (PDF)</a>
+    <a href="https://github.com/bardturo">GitHub</a>
+    <a href="https://scholar.google.com/">Google Scholar</a>
+  </nav>
+
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p>I am a research assistant at the Federal Reserve Board in Washington, D.C., where I work on economic networks, stablecoin payments, and bank supervision. I study how to draw reliable conclusions from dependent data: estimating models of network formation, carrying the uncertainty of predicted or model-generated inputs into downstream estimates, and separating real structural change from changes in who is observed.</p>
+    <p>I graduated magna cum laude from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics. I am applying to Ph.D. programs in statistics for Fall 2027.</p>
+    <ul class="interests" aria-label="Research interests">
+      <li>Causal inference on networks</li>
+      <li>MCMC for doubly intractable models</li>
+      <li>Uncertainty quantification</li>
+      <li>Inference with model-generated data</li>
+      <li>Statistical machine learning</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pubs">
+    <h2 id="pubs">Publications</h2>
+    <ul class="papers">
+      <li>
+        <a class="ptitle" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
+        <span class="authors">with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, I. T. Elo, and R. Wong</span>
+        <span class="note"><span class="venue">Alzheimer's &amp; Dementia: Behavior &amp; Socioeconomics of Aging</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="wp">
+    <h2 id="wp">Working Papers</h2>
+    <ul class="papers">
+      <li>
+        <span class="ptitle">Collaboration Cycles: Evidence from the Federal Reserve</span>
+        <span class="authors">with Anton Badev</span>
+        <p class="abstract">How does policy work shape research collaboration? Using a panel of Federal Reserve economists, we exploit the staggered timing of economists' first FOMC meetings in a difference-in-differences design and model how researchers divide time between projects and coauthors.</p>
+      </li>
+      <li>
+        <span class="ptitle">Liquidity Topology of Payment Networks around Monetary Policy Events</span>
+        <span class="authors">with Anton Badev</span>
+      </li>
+      <li>
+        <span class="ptitle">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
+        <span class="authors">with Anton Badev and David Mills</span>
+      </li>
+      <li>
+        <span class="ptitle">From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration</span>
+        <span class="authors">with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="talks">
+    <h2 id="talks">Presentations</h2>
+    <div class="rows">
+      <div class="row"><span class="when">2026</span><div>Econometric Society North American Summer Meeting<br><span class="sub">Collaboration Cycles: Evidence from the Federal Reserve</span></div></div>
+      <div class="row"><span class="when">2026</span><div>Econometric Society European Summer Meeting<br><span class="sub">Collaboration Cycles (presented by coauthor)</span></div></div>
+      <div class="row"><span class="when">2026</span><div>Network Science and Economics Conference<br><span class="sub">Collaboration Cycles</span></div></div>
+      <div class="row"><span class="when">2026</span><div>Federal Reserve System RA Conference<br><span class="sub">Collaboration Cycles</span></div></div>
+      <div class="row"><span class="when">2026</span><div>Federal Reserve Board, Stress Testing Research Group<br><span class="sub">Collaboration Cycles</span></div></div>
+      <div class="row"><span class="when">2026</span><div>Basel Committee on Banking Supervision, internal conference<br><span class="sub">From Finding to Closure</span></div></div>
+      <div class="row"><span class="when">YEAR</span><div>Gerontological Society of America Annual Meeting (poster)<br><span class="sub">Cognitive Function Among Older Adults</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="wip">
+    <h2 id="wip">Work in Progress</h2>
+    <ul class="papers">
+      <li>
+        <span class="tag">Sole author</span>
+        <span class="ptitle">Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods</span>
+        <p class="abstract">A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.</p>
+      </li>
+      <li>
+        <span class="ptitle">Consumer Complaints and Deposit Reactions</span>
+        <span class="authors">with Anya Kleymenova and A. Balderamos</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">Research Experience</h2>
+    <div class="rows">
+      <div class="row"><span class="when">2024–present</span><div>Federal Reserve Board of Governors<br><span class="sub">Research Assistant, Stress Testing</span></div></div>
+      <div class="row"><span class="when">2023–2024</span><div>Penn Population Studies Center<br><span class="sub">Research Assistant to Irma T. Elo and Jere R. Behrman</span></div></div>
+      <div class="row"><span class="when">2022</span><div>Wharton Business Economics and Public Policy<br><span class="sub">Research Assistant to Santosh Anagol</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu">
+    <h2 id="edu">Education</h2>
+    <div class="rows">
+      <div class="row"><span class="when">2020–2024</span><div>University of Pennsylvania<br><span class="sub">B.A. in Mathematical Economics, Minor in Statistics, magna cum laude</span><br><span class="sub">Honors thesis advised by Jere R. Behrman and Petra E. Todd</span></div></div>
+    </div>
+  </section>
+
+  <footer>Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.</footer>
+</main>
+
+</body>
+</html>
