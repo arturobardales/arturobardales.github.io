@@ -49,13 +49,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 header { display: grid; gap: 1rem; }
 /* Frame crops the photo; the zoom enlarges the head inside the circle. Tune --zoom and --focus-y. */
 .photo-frame {
-  --size: 176px; --zoom: 1.35; --focus-y: 38%;
+  --size: 176px; --zoom: 1.35; --focus-y: 34%;
   width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden;
   border: 1px solid var(--rule); flex: none;
 }
 .photo-frame img {
   width: 100%; height: 100%; object-fit: cover; display: block;
-  transform: scale(var(--zoom)); transform-origin: 50% var(--focus-y);
+  transform: scale(var(--zoom)); transform-origin: 46% var(--focus-y);
 }
 h1 { font-family: var(--sans); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.4; }
