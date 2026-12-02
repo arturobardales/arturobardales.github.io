@@ -293,3 +293,593 @@ ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
 <noscript><p style="max-width:40rem;margin:2rem auto;font-family:sans-serif">This page needs JavaScript. Email: artbardale@gmail.com</p></noscript>
 </body>
 </html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arturo Bardales</title>
+<meta name="description" content="Arturo Bardales, research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #fbfcfd;
+  --fg: #16202a;
+  --muted: #5a6875;
+  --rule: #dfe5ea;
+  --accent: #1f5f7a;
+  --accent-soft: #e6f0f4;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+    --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+  --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 1.125rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3.5rem 4rem;
+}
+main { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 4.5rem; align-items: start; }
+aside { position: sticky; top: 3rem; display: grid; gap: 1.6rem; }
+.content { display: grid; gap: 2.75rem; max-width: 46rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+header { display: grid; gap: 1rem; }
+/* Frame crops the photo; the zoom enlarges the head inside the circle. Tune --zoom and --focus-y. */
+.photo-frame {
+  --size: 176px; --zoom: 1.35; --focus-y: 34%;
+  width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--rule); flex: none;
+}
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(var(--zoom)); transform-origin: 46% var(--focus-y);
+}
+h1 { font-family: var(--sans); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.4; }
+
+.links { display: grid; gap: 0.4rem; font-family: var(--sans); font-size: 0.92rem; }
+.email { font-family: var(--mono); font-size: 0.88rem; color: var(--fg); user-select: all; }
+.side-label { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 0.55rem; }
+.interests { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.4; }
+
+section { display: grid; gap: 0.9rem; }
+h2 {
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--muted); margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule);
+}
+p { margin: 0; }
+
+.papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.9rem; }
+.papers li { display: grid; gap: 0.2rem; min-width: 0; }
+.ptitle { font-weight: 500; font-size: 1.12rem; line-height: 1.35; }
+.authors { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.venue { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); font-style: italic; }
+.talks { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
+.talks a { white-space: nowrap; }
+
+.desc {
+  font-size: 1rem; line-height: 1.6; margin-top: 0.3rem;
+  color: color-mix(in srgb, var(--fg) 82%, var(--bg));
+}
+
+.rows { display: grid; gap: 0.7rem; }
+.row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; min-width: 0; }
+.when { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+.row > div { min-width: 0; }
+.sub { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); display: block; }
+
+footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; gap: 2.75rem; max-width: 42rem; }
+  aside { position: static; }
+  header { grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; }
+  .photo-frame { --size: 120px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+}
+@media (max-width: 520px) {
+  body { font-size: 1.05rem; padding-block: 2rem 3rem; }
+  h1 { font-size: 1.6rem; }
+  .photo-frame { --size: 96px; }
+  .row { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const html = htm.bind(React.createElement);
+
+/* ---------- Content: edit here ---------- */
+const PROFILE = {
+  name: "Arturo Bardales",
+  role: "Research Assistant",
+  org: "Federal Reserve Board",
+  email: "artbardale@gmail.com",
+  photo: "headshot.jpg",
+  links: [
+    { label: "CV (PDF)", href: "cv_bardales.pdf" },
+    // { label: "GitHub", href: "https://github.com/bardturo" },
+  ],
+  interests: [
+    "Statistical inference on networks",
+    "MCMC for doubly intractable models",
+    "Topological methods for network data",
+    "Uncertainty quantification",
+    "Causal inference",
+  ],
+};
+
+const ABOUT = [
+  "I am a research assistant at the Federal Reserve Board in Washington, D.C., where I work on research in economic networks, bank supervision, and stablecoin payments.",
+  "I graduated from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics.",
+];
+
+const PUBLICATIONS = [
+  {
+    title: "Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico",
+    href: "https://doi.org/10.1002/bsa3.70125",
+    authors: "with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, I. T. Elo, and R. Wong",
+    venue: "Alzheimer's & Dementia: Behavior & Socioeconomics of Aging",
+    talks: { prefix: "Poster:", items: [{ name: "Gerontological Society of America Annual Meeting (2023)" }] },
+  },
+];
+
+const WORKING_PAPERS = [
+  {
+    title: "Collaboration Cycles: Evidence from the Federal Reserve",
+    authors: "with Anton Badev",
+    desc: "How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We show our model has familiar asymptotic properties (normality and consistency).",
+    talks: { prefix: "Presented at:", items: [
+      { name: "Econometric Society European Summer Meeting (2026", slides: "slides/collab-esmes-2026.pdf" },
+      { name: "Econometric Society North American Summer Meeting (2026)" },
+      { name: "Network Science and Economics Conference (2026)" },
+      { name: "Federal Reserve System RA Conference (2026)" },
+      { name: "Federal Reserve Board Stress Testing Research Group (2026)" },
+    ]},
+  },
+  {
+    title: "Liquidity Topology of Payment Networks around Monetary Policy Events",
+    href: "man/topol-stablecoin.pdf",
+    authors: "with Anton Badev",
+    desc: "How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.",
+  },
+  {
+    title: "Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity",
+    authors: "with Anton Badev and David Mills",
+    desc: html`Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.`,
+  },
+  {
+    title: "From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration",
+    authors: "with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis",
+    desc: "How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.",
+    talks: { prefix: "Presented at:", items: [
+      { name: "Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026)" },
+      { name: "Federal Reserve Stress Testing Program (2026", slides: "slides/measure-duration-ST-2026.pdf" },
+    ]},
+  },
+];
+
+const WORK_IN_PROGRESS = [
+  {
+    title: "Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods",
+    desc: "A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.",
+  },
+  {
+    title: "Consumer Complaints and Deposit Reactions",
+    authors: "with Anya Kleymenova and A. Balderamos",
+  },
+];
+
+const EXPERIENCE = [
+  { when: "2024–present", place: "Federal Reserve Board of Governors", subs: ["Research Assistant, Stress Testing"] },
+  { when: "2023–2024", place: "Penn Population Studies Center", subs: ["Research Assistant to Irma T. Elo and Jere R. Behrman"] },
+  { when: "2022", place: "Wharton Business Economics and Public Policy", subs: ["Research Assistant to Santosh Anagol"] },
+];
+
+const EDUCATION = [
+  { when: "2020–2024", place: "University of Pennsylvania", subs: [
+    "B.A. in Mathematical Economics, Minor in Statistics, magna cum laude",
+    html`Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a> (advised by Jere R. Behrman and Petra E. Todd)`,
+  ]},
+];
+
+const FOOTER = "Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.";
+
+/* ---------- Components ---------- */
+function Talks({ talks }) {
+  if (!talks) return null;
+  return html`<p class="talks">${talks.prefix} ${talks.items.map((t, i) => html`
+    <${React.Fragment} key=${i}>
+      ${i > 0 ? " · " : ""}${t.name}${t.slides ? html`, <a href=${t.slides}>slides</a>)` : ""}
+    <//>`)}</p>`;
+}
+
+function Paper({ p }) {
+  return html`<li>
+    ${p.href ? html`<a class="ptitle" href=${p.href}>${p.title}</a>` : html`<span class="ptitle">${p.title}</span>`}
+    ${p.authors && html`<span class="authors">${p.authors}</span>`}
+    ${p.venue && html`<span class="venue">${p.venue}</span>`}
+    ${p.desc && html`<p class="desc">${p.desc}</p>`}
+    <${Talks} talks=${p.talks} />
+  </li>`;
+}
+
+function PaperSection({ id, title, papers }) {
+  return html`<section aria-labelledby=${id}>
+    <h2 id=${id}>${title}</h2>
+    <ul class="papers">${papers.map((p, i) => html`<${Paper} key=${i} p=${p} />`)}</ul>
+  </section>`;
+}
+
+function Rows({ id, title, rows }) {
+  return html`<section aria-labelledby=${id}>
+    <h2 id=${id}>${title}</h2>
+    <div class="rows">${rows.map((r, i) => html`
+      <div class="row" key=${i}>
+        <span class="when">${r.when}</span>
+        <div>${r.place}${r.subs.map((s, j) => html`<span class="sub" key=${j}>${s}</span>`)}</div>
+      </div>`)}</div>
+  </section>`;
+}
+
+function Sidebar() {
+  return html`<aside>
+    <header>
+      <div class="photo-frame"><img src=${PROFILE.photo} alt=${PROFILE.name} width="176" height="176" /></div>
+      <div>
+        <h1>${PROFILE.name}</h1>
+        <p class="role">${PROFILE.role}<br />${PROFILE.org}</p>
+      </div>
+    </header>
+    <nav class="links" aria-label="Contact and links">
+      <span class="email">${PROFILE.email}</span>
+      ${PROFILE.links.map((l, i) => html`<a key=${i} href=${l.href}>${l.label}</a>`)}
+    </nav>
+    <div>
+      <p class="side-label">Research interests</p>
+      <ul class="interests">${PROFILE.interests.map((t, i) => html`<li key=${i}>${t}</li>`)}</ul>
+    </div>
+  </aside>`;
+}
+
+function App() {
+  return html`<main>
+    <${Sidebar} />
+    <div class="content">
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        ${ABOUT.map((t, i) => html`<p key=${i}>${t}</p>`)}
+      </section>
+      <${PaperSection} id="pubs" title="Publications" papers=${PUBLICATIONS} />
+      <${PaperSection} id="wp" title="Working Papers" papers=${WORKING_PAPERS} />
+      <${PaperSection} id="wip" title="Work in Progress" papers=${WORK_IN_PROGRESS} />
+      <${Rows} id="exp" title="Research Experience" rows=${EXPERIENCE} />
+      <${Rows} id="edu" title="Education" rows=${EDUCATION} />
+      <footer>${FOOTER}</footer>
+    </div>
+  </main>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+<noscript><p style="max-width:40rem;margin:2rem auto;font-family:sans-serif">This page needs JavaScript. Email: artbardale@gmail.com</p></noscript>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arturo Bardales</title>
+<meta name="description" content="Arturo Bardales, research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #fbfcfd;
+  --fg: #16202a;
+  --muted: #5a6875;
+  --rule: #dfe5ea;
+  --accent: #1f5f7a;
+  --accent-soft: #e6f0f4;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+    --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
+  --accent: #7fb8d0; --accent-soft: #1a2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 1.125rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3.5rem 4rem;
+}
+main { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 4.5rem; align-items: start; }
+aside { position: sticky; top: 3rem; display: grid; gap: 1.6rem; }
+.content { display: grid; gap: 2.75rem; max-width: 46rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+header { display: grid; gap: 1rem; }
+/* Frame crops the photo; the zoom enlarges the head inside the circle. Tune --zoom and --focus-y. */
+.photo-frame {
+  --size: 176px; --zoom: 1.35; --focus-y: 34%;
+  width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--rule); flex: none;
+}
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(var(--zoom)); transform-origin: 46% var(--focus-y);
+}
+h1 { font-family: var(--sans); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.4; }
+
+.links { display: grid; gap: 0.4rem; font-family: var(--sans); font-size: 0.92rem; }
+.email { font-family: var(--mono); font-size: 0.88rem; color: var(--fg); user-select: all; }
+.side-label { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 0.55rem; }
+.interests { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.4; }
+
+section { display: grid; gap: 0.9rem; }
+h2 {
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--muted); margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule);
+}
+p { margin: 0; }
+
+.papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.9rem; }
+.papers li { display: grid; gap: 0.2rem; min-width: 0; }
+.ptitle { font-weight: 500; font-size: 1.12rem; line-height: 1.35; }
+.authors { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.venue { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); font-style: italic; }
+.talks { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
+.talks a { white-space: nowrap; }
+
+.desc {
+  font-size: 1rem; line-height: 1.6; margin-top: 0.3rem;
+  color: color-mix(in srgb, var(--fg) 82%, var(--bg));
+}
+
+.rows { display: grid; gap: 0.7rem; }
+.row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; min-width: 0; }
+.when { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+.row > div { min-width: 0; }
+.sub { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); display: block; }
+
+footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; gap: 2.75rem; max-width: 42rem; }
+  aside { position: static; }
+  header { grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; }
+  .photo-frame { --size: 120px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+}
+@media (max-width: 520px) {
+  body { font-size: 1.05rem; padding-block: 2rem 3rem; }
+  h1 { font-size: 1.6rem; }
+  .photo-frame { --size: 96px; }
+  .row { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const html = htm.bind(React.createElement);
+
+/* ---------- Content: edit here ---------- */
+const PROFILE = {
+  name: "Arturo Bardales",
+  role: "Research Assistant",
+  org: "Federal Reserve Board",
+  email: "artbardale@gmail.com",
+  photo: "headshot.jpg",
+  links: [
+    { label: "CV (PDF)", href: "cv_bardales.pdf" },
+    // { label: "GitHub", href: "https://github.com/bardturo" },
+  ],
+  interests: [
+    "Statistical inference on networks",
+    "MCMC for doubly intractable models",
+    "Topological methods for network data",
+    "Uncertainty quantification",
+    "Causal inference",
+  ],
+};
+
+const ABOUT = [
+  "I am a research assistant at the Federal Reserve Board in Washington, D.C., where I work on research in economic networks, bank supervision, and stablecoin payments.",
+  "I graduated from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics.",
+];
+
+const PUBLICATIONS = [
+  {
+    title: "Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico",
+    href: "https://doi.org/10.1002/bsa3.70125",
+    authors: "with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, I. T. Elo, and R. Wong",
+    venue: "Alzheimer's & Dementia: Behavior & Socioeconomics of Aging",
+    talks: { prefix: "Poster:", items: [{ name: "Gerontological Society of America Annual Meeting (2023)" }] },
+  },
+];
+
+const WORKING_PAPERS = [
+  {
+    title: "Collaboration Cycles: Evidence from the Federal Reserve",
+    authors: "with Anton Badev",
+    desc: "How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We show our model has familiar asymptotic properties (normality and consistency).",
+    talks: { prefix: "Presented at:", items: [
+      { name: "Econometric Society European Summer Meeting (2026", slides: "slides/collab-esmes-2026.pdf" },
+      { name: "Econometric Society North American Summer Meeting (2026)" },
+      { name: "Network Science and Economics Conference (2026)" },
+      { name: "Federal Reserve System RA Conference (2026)" },
+      { name: "Federal Reserve Board Stress Testing Research Group (2026)" },
+    ]},
+  },
+  {
+    title: "Liquidity Topology of Payment Networks around Monetary Policy Events",
+    href: "man/topol-stablecoin.pdf",
+    authors: "with Anton Badev",
+    desc: "How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.",
+  },
+  {
+    title: "Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity",
+    authors: "with Anton Badev and David Mills",
+    desc: html`Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.`,
+  },
+  {
+    title: "From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration",
+    authors: "with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis",
+    desc: "How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.",
+    talks: { prefix: "Presented at:", items: [
+      { name: "Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026)" },
+      { name: "Federal Reserve Stress Testing Program (2026", slides: "slides/measure-duration-ST-2026.pdf" },
+    ]},
+  },
+];
+
+const WORK_IN_PROGRESS = [
+  {
+    title: "Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods",
+    desc: "A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.",
+  },
+  {
+    title: "Consumer Complaints and Deposit Reactions",
+    authors: "with Anya Kleymenova and A. Balderamos",
+  },
+];
+
+const EXPERIENCE = [
+  { when: "2024–present", place: "Federal Reserve Board of Governors", subs: ["Research Assistant, Stress Testing"] },
+  { when: "2023–2024", place: "Penn Population Studies Center", subs: ["Research Assistant to Irma T. Elo and Jere R. Behrman"] },
+  { when: "2022", place: "Wharton Business Economics and Public Policy", subs: ["Research Assistant to Santosh Anagol"] },
+];
+
+const EDUCATION = [
+  { when: "2020–2024", place: "University of Pennsylvania", subs: [
+    "B.A. in Mathematical Economics, Minor in Statistics, magna cum laude",
+    html`Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a> (advised by Jere R. Behrman and Petra E. Todd)`,
+  ]},
+];
+
+const FOOTER = "Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.";
+
+/* ---------- Components ---------- */
+function Talks({ talks }) {
+  if (!talks) return null;
+  return html`<p class="talks">${talks.prefix} ${talks.items.map((t, i) => html`
+    <${React.Fragment} key=${i}>
+      ${i > 0 ? " · " : ""}${t.name}${t.slides ? html`, <a href=${t.slides}>slides</a>)` : ""}
+    <//>`)}</p>`;
+}
+
+function Paper({ p }) {
+  return html`<li>
+    ${p.href ? html`<a class="ptitle" href=${p.href}>${p.title}</a>` : html`<span class="ptitle">${p.title}</span>`}
+    ${p.authors && html`<span class="authors">${p.authors}</span>`}
+    ${p.venue && html`<span class="venue">${p.venue}</span>`}
+    ${p.desc && html`<p class="desc">${p.desc}</p>`}
+    <${Talks} talks=${p.talks} />
+  </li>`;
+}
+
+function PaperSection({ id, title, papers }) {
+  return html`<section aria-labelledby=${id}>
+    <h2 id=${id}>${title}</h2>
+    <ul class="papers">${papers.map((p, i) => html`<${Paper} key=${i} p=${p} />`)}</ul>
+  </section>`;
+}
+
+function Rows({ id, title, rows }) {
+  return html`<section aria-labelledby=${id}>
+    <h2 id=${id}>${title}</h2>
+    <div class="rows">${rows.map((r, i) => html`
+      <div class="row" key=${i}>
+        <span class="when">${r.when}</span>
+        <div>${r.place}${r.subs.map((s, j) => html`<span class="sub" key=${j}>${s}</span>`)}</div>
+      </div>`)}</div>
+  </section>`;
+}
+
+function Sidebar() {
+  return html`<aside>
+    <header>
+      <div class="photo-frame"><img src=${PROFILE.photo} alt=${PROFILE.name} width="176" height="176" /></div>
+      <div>
+        <h1>${PROFILE.name}</h1>
+        <p class="role">${PROFILE.role}<br />${PROFILE.org}</p>
+      </div>
+    </header>
+    <nav class="links" aria-label="Contact and links">
+      <span class="email">${PROFILE.email}</span>
+      ${PROFILE.links.map((l, i) => html`<a key=${i} href=${l.href}>${l.label}</a>`)}
+    </nav>
+    <div>
+      <p class="side-label">Research interests</p>
+      <ul class="interests">${PROFILE.interests.map((t, i) => html`<li key=${i}>${t}</li>`)}</ul>
+    </div>
+  </aside>`;
+}
+
+function App() {
+  return html`<main>
+    <${Sidebar} />
+    <div class="content">
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        ${ABOUT.map((t, i) => html`<p key=${i}>${t}</p>`)}
+      </section>
+      <${PaperSection} id="pubs" title="Publications" papers=${PUBLICATIONS} />
+      <${PaperSection} id="wp" title="Working Papers" papers=${WORKING_PAPERS} />
+      <${PaperSection} id="wip" title="Work in Progress" papers=${WORK_IN_PROGRESS} />
+      <${Rows} id="exp" title="Research Experience" rows=${EXPERIENCE} />
+      <${Rows} id="edu" title="Education" rows=${EDUCATION} />
+      <footer>${FOOTER}</footer>
+    </div>
+  </main>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+<noscript><p style="max-width:40rem;margin:2rem auto;font-family:sans-serif">This page needs JavaScript. Email: artbardale@gmail.com</p></noscript>
+</body>
+</html>
