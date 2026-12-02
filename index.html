@@ -80,16 +80,8 @@ p { margin: 0; }
 .talks { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
 .talks a { white-space: nowrap; }
 
-details.abstract { margin-top: 0.2rem; }
-details.abstract summary {
-  font-family: var(--sans); font-size: 0.82rem; color: var(--accent); cursor: pointer; width: fit-content;
-  list-style: none;
-}
-details.abstract summary::-webkit-details-marker { display: none; }
-details.abstract summary::before { content: "+ "; }
-details.abstract[open] summary::before { content: "− "; }
-details.abstract p {
-  font-size: 1rem; line-height: 1.6; margin-top: 0.4rem;
+.desc {
+  font-size: 1rem; line-height: 1.6; margin-top: 0.3rem;
   color: color-mix(in srgb, var(--fg) 82%, var(--bg));
 }
 
@@ -139,7 +131,7 @@ const PROFILE = {
   interests: [
     "Statistical inference on networks",
     "MCMC for doubly intractable models",
-    "Topological data analysis",
+    "Topological methods for network data",
     "Uncertainty quantification",
     "Causal inference",
   ],
@@ -164,7 +156,7 @@ const WORKING_PAPERS = [
   {
     title: "Collaboration Cycles: Evidence from the Federal Reserve",
     authors: "with Anton Badev",
-    abstract: "How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We show our model has familiar asymptotic properties (normality and consistency).",
+    desc: "How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We show our model has familiar asymptotic properties (normality and consistency).",
     talks: { prefix: "Presented at:", items: [
       { name: "Econometric Society European Summer Meeting (2026", slides: "slides/collab-esmes-2026.pdf" },
       { name: "Econometric Society North American Summer Meeting (2026)" },
@@ -177,17 +169,17 @@ const WORKING_PAPERS = [
     title: "Liquidity Topology of Payment Networks around Monetary Policy Events",
     href: "man/topol-stablecoin.pdf",
     authors: "with Anton Badev",
-    abstract: "How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.",
+    desc: "How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.",
   },
   {
     title: "Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity",
     authors: "with Anton Badev and David Mills",
-    abstract: html`Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.`,
+    desc: html`Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.`,
   },
   {
     title: "From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration",
     authors: "with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis",
-    abstract: "How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.",
+    desc: "How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.",
     talks: { prefix: "Presented at:", items: [
       { name: "Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026)" },
       { name: "Federal Reserve Stress Testing Program (2026", slides: "slides/measure-duration-ST-2026.pdf" },
@@ -198,7 +190,7 @@ const WORKING_PAPERS = [
 const WORK_IN_PROGRESS = [
   {
     title: "Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods",
-    abstract: "A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.",
+    desc: "A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.",
   },
   {
     title: "Consumer Complaints and Deposit Reactions",
@@ -235,7 +227,7 @@ function Paper({ p }) {
     ${p.href ? html`<a class="ptitle" href=${p.href}>${p.title}</a>` : html`<span class="ptitle">${p.title}</span>`}
     ${p.authors && html`<span class="authors">${p.authors}</span>`}
     ${p.venue && html`<span class="venue">${p.venue}</span>`}
-    ${p.abstract && html`<details class="abstract"><summary>Abstract</summary><p>${p.abstract}</p></details>`}
+    ${p.desc && html`<p class="desc">${p.desc}</p>`}
     <${Talks} talks=${p.talks} />
   </li>`;
 }
