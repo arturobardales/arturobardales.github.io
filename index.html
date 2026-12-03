@@ -134,254 +134,100 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
   .hobbies li { grid-template-columns: 1fr; gap: 0; }
   .collage { grid-template-columns: 1fr 1fr; grid-auto-rows: 9rem; gap: 0.45rem; }
 }
+/* Static tab navigation; research is the default. */
+.tab-panel { display: grid; gap: 2.75rem; }
+#about-me { display: none; }
+#about-me:target { display: grid; }
+.content:has(#about-me:target) #research { display: none; }
+.tabs a[href="#research"] { color: var(--fg); font-weight: 500; border-bottom-color: var(--accent2); }
+.content:has(#about-me:target) .tabs a[href="#research"] { color: var(--muted); font-weight: 400; border-bottom-color: transparent; }
+.content:has(#about-me:target) .tabs a[href="#about-me"] { color: var(--fg); font-weight: 500; border-bottom-color: var(--accent2); }
+.tab-panel { scroll-margin-top: 5rem; }
 </style>
 </head>
 <body>
-<div id="root"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script>
-const html = htm.bind(React.createElement);
-
-/* ---------- Content: edit here ---------- */
-const PROFILE = {
-  name: "Arturo Bardales",
-  role: "Research Assistant",
-  org: "Federal Reserve Board",
-  email: "artbardale@gmail.com",
-  photo: "headshot.jpg",
-  links: [
-    { label: "CV (PDF)", href: "cv_bardales.pdf", icon: "doc" },
-    // { label: "GitHub", href: "https://github.com/bardturo", icon: "code" },
-    // { label: "Google Scholar", href: "https://scholar.google.com/", icon: "cap" },
-  ],
-  interests: [
-    "Statistical inference on networks",
-    "MCMC for doubly intractable models",
-    "Topological methods for network data",
-    "Uncertainty quantification",
-    "Causal inference",
-  ],
-};
-
-const ABOUT = [
-  "I am a research assistant at the Federal Reserve Board in Washington, D.C., where I work on research in economic networks, bank supervision, and stablecoin payments.",
-  "I graduated from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics.",
-];
-
-const PUBLICATIONS = [
-  {
-    title: "Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico",
-    href: "https://doi.org/10.1002/bsa3.70125",
-    authors: "with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, I. T. Elo, and R. Wong",
-    venue: "Alzheimer's & Dementia: Behavior & Socioeconomics of Aging",
-    talks: { prefix: "Poster:", items: [{ name: "Gerontological Society of America Annual Meeting (2023)" }] },
-  },
-];
-
-const WORKING_PAPERS = [
-  {
-    title: "Collaboration Cycles: Evidence from the Federal Reserve",
-    authors: "with Anton Badev",
-    desc: "How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We show our model has familiar asymptotic properties (normality and consistency).",
-    talks: { prefix: "Presented at:", items: [
-      { name: "Econometric Society European Summer Meeting (2026", slides: "slides/collab-esmes-2026.pdf" },
-      { name: "Econometric Society North American Summer Meeting (2026)" },
-      { name: "Network Science and Economics Conference (2026)" },
-      { name: "Federal Reserve System RA Conference (2026)" },
-      { name: "Federal Reserve Board Stress Testing Research Group (2026)" },
-    ]},
-  },
-  {
-    title: "Liquidity Topology of Payment Networks around Monetary Policy Events",
-    href: "man/topol-stablecoin.pdf",
-    authors: "with Anton Badev",
-    desc: "How much funding does a payment network need to settle its transfers? Grouping Tron stablecoin addresses into inferred owners, we measure the share of transfer value that flows around directed payment cycles and could be netted: about 6 percent under a conservative heuristic and about half under a statistical classifier. Funding savings are small under either method, since most funding is still needed to cover end-of-day net payments.",
-  },
-  {
-    title: "Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity",
-    authors: "with Anton Badev and David Mills",
-    desc: html`Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.`,
-  },
-  {
-    title: "From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration",
-    authors: "with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis",
-    desc: "How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.",
-    talks: { prefix: "Presented at:", items: [
-      { name: "Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026)" },
-      { name: "Federal Reserve Stress Testing Program (2026", slides: "slides/measure-duration-ST-2026.pdf" },
-    ]},
-  },
-];
-
-const WORK_IN_PROGRESS = [
-  {
-    title: "Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods",
-    desc: "A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.",
-  },
-  {
-    title: "Consumer Complaints and Deposit Reactions",
-    authors: "with Anya Kleymenova and A. Balderamos",
-  },
-];
-
-const EXPERIENCE = [
-  { when: "2024–present", place: "Federal Reserve Board of Governors", subs: ["Research Assistant, Stress Testing"] },
-  { when: "2023–2024", place: "Penn Population Studies Center", subs: ["Research Assistant to Irma T. Elo and Jere R. Behrman"] },
-  { when: "2022", place: "Wharton Business Economics and Public Policy", subs: ["Research Assistant to Santosh Anagol"] },
-];
-
-const EDUCATION = [
-  { when: "2020–2024", place: "University of Pennsylvania", subs: [
-    "B.A. in Mathematical Economics, Minor in Statistics, magna cum laude",
-    html`Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a> (advised by Jere R. Behrman and Petra E. Todd)`,
-  ]},
-];
-
-const PERSONAL = {
-  intro: [
-    "I grew up in Murrieta, in Southern California.",
-    "Outside of research, I train in streetlifting and weightlifting, climb, watch a lot of cinema, bake, and am learning guitar.",
-  ],
-  hobbies: [],
-  photos: [
-    { src: "lifting.jpg", alt: "Arturo doing a seated dumbbell overhead press", pos: "50% 30%" },
-    { src: "curl.jpg", alt: "Arturo doing a preacher curl", pos: "60% 40%" },
-    { src: "climbing.jpg", alt: "Arturo bouldering at a climbing gym", pos: "50% 18%" },
-    { src: "guitar.jpg", alt: "Arturo playing an acoustic guitar", pos: "60% 62%" },
-    { src: "cheesecake.jpg", alt: "A Basque cheesecake Arturo baked", pos: "50% 50%" },
-  ],
-};
-
-const FOOTER = "Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.";
-
-/* ---------- Components ---------- */
-const ICONS = {
-  mail: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`,
-  doc: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>`,
-  code: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`,
-  cap: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`,
-};
-
-function Talks({ talks }) {
-  if (!talks) return null;
-  return html`<p class="talks">${talks.prefix} ${talks.items.map((t, i) => html`
-    <${React.Fragment} key=${i}>
-      ${i > 0 ? " · " : ""}${t.name}${t.slides ? html`, <a href=${t.slides}>slides</a>)` : ""}
-    <//>`)}</p>`;
-}
-
-function Paper({ p }) {
-  return html`<li>
-    ${p.href ? html`<a class="ptitle" href=${p.href}>${p.title}</a>` : html`<span class="ptitle">${p.title}</span>`}
-    ${p.authors && html`<span class="authors">${p.authors}</span>`}
-    ${p.venue && html`<span class="venue">${p.venue}</span>`}
-    ${p.desc && html`<p class="desc">${p.desc}</p>`}
-    <${Talks} talks=${p.talks} />
-  </li>`;
-}
-
-function PaperSection({ id, title, papers }) {
-  return html`<section aria-labelledby=${id}>
-    <h2 id=${id}>${title}</h2>
-    <ul class="papers">${papers.map((p, i) => html`<${Paper} key=${i} p=${p} />`)}</ul>
-  </section>`;
-}
-
-function Rows({ id, title, rows }) {
-  return html`<section aria-labelledby=${id}>
-    <h2 id=${id}>${title}</h2>
-    <div class="rows">${rows.map((r, i) => html`
-      <div class="row" key=${i}>
-        <span class="when">${r.when}</span>
-        <div>${r.place}${r.subs.map((s, j) => html`<span class="sub" key=${j}>${s}</span>`)}</div>
-      </div>`)}</div>
-  </section>`;
-}
-
-function Sidebar() {
-  return html`<aside>
-    <header>
-      <div class="photo-frame"><img src=${PROFILE.photo} alt=${PROFILE.name} width="220" height="275" /></div>
-      <div>
-        <h1>${PROFILE.name}</h1>
-        <p class="role">${PROFILE.role}<br />${PROFILE.org}</p>
-      </div>
-    </header>
-    <nav class="links" aria-label="Contact and links">
-      <span class="link-item">${ICONS.mail}<span class="email">${PROFILE.email}</span></span>
-      ${PROFILE.links.map((l, i) => html`<a class="link-item" key=${i} href=${l.href}>${ICONS[l.icon]}<span>${l.label}</span></a>`)}
-    </nav>
-    <div>
-      <p class="side-label">Research interests</p>
-      <ul class="interests">${PROFILE.interests.map((t, i) => html`<li key=${i}>${t}</li>`)}</ul>
-    </div>
-  </aside>`;
-}
-
-const TABS = [
-  { id: "research", label: "Research" },
-  { id: "about-me", label: "About me" },
-];
-
-function useTab() {
-  const read = () => (TABS.some(t => "#" + t.id === location.hash) ? location.hash.slice(1) : "research");
-  const [tab, setTab] = React.useState(read);
-  React.useEffect(() => {
-    const on = () => { setTab(read()); window.scrollTo(0, 0); };
-    window.addEventListener("hashchange", on);
-    return () => window.removeEventListener("hashchange", on);
-  }, []);
-  return tab;
-}
-
-function Research() {
-  return html`<${React.Fragment}>
-    <section aria-labelledby="about">
-      <h2 id="about">Overview</h2>
-      ${ABOUT.map((t, i) => html`<p key=${i}>${t}</p>`)}
-    </section>
-    <${PaperSection} id="pubs" title="Publications" papers=${PUBLICATIONS} />
-    <${PaperSection} id="wp" title="Working Papers" papers=${WORKING_PAPERS} />
-    <${PaperSection} id="wip" title="Work in Progress" papers=${WORK_IN_PROGRESS} />
-    <${Rows} id="exp" title="Research Experience" rows=${EXPERIENCE} />
-    <${Rows} id="edu" title="Education" rows=${EDUCATION} />
-  <//>`;
-}
-
-function AboutMe() {
-  return html`<section aria-labelledby="me">
-    <h2 id="me">About me</h2>
-    <div class="personal">
-      <div class="personal-text">
-        ${PERSONAL.intro.map((t, i) => html`<p key=${i}>${t}</p>`)}
-        ${PERSONAL.hobbies.length > 0 && html`<ul class="hobbies">${PERSONAL.hobbies.map(([k, v], i) => html`<li key=${i}><b>${k}</b><span>${v}</span></li>`)}</ul>`}
-      </div>
-      ${PERSONAL.photos.length > 0 && html`<div class="collage">
-        ${PERSONAL.photos.map((p, i) => html`<img key=${i} src=${p.src} alt=${p.alt} loading="lazy" style=${{ objectPosition: p.pos }} />`)}
-      </div>`}
-    </div>
-  </section>`;
-}
-
-function App() {
-  const tab = useTab();
-  return html`<main>
-    <${Sidebar} />
-    <div class="content">
-      <nav class="tabs" aria-label="Sections">
-        ${TABS.map(t => html`<a key=${t.id} href=${"#" + t.id} aria-current=${tab === t.id ? "page" : undefined}>${t.label}</a>`)}
-      </nav>
-      ${tab === "research" ? html`<${Research} />` : html`<${AboutMe} />`}
-      <footer>${FOOTER}</footer>
-    </div>
-  </main>`;
-}
-
-ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
-</script>
-<noscript><p style="max-width:40rem;margin:2rem auto;font-family:sans-serif">This page needs JavaScript. Email: artbardale@gmail.com</p></noscript>
+<main>
+<aside>
+  <header><div class="photo-frame"><img src="headshot.jpg" alt="Arturo Bardales" width="220" height="275"></div><div><h1>Arturo Bardales</h1><p class="role">Research Assistant<br>Federal Reserve Board</p></div></header>
+  <nav class="links" aria-label="Contact and links"><span class="link-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="email">artbardale@gmail.com</span></span><a class="link-item" href="cv_bardales.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV (PDF)</span></a></nav>
+  <div><p class="side-label">Research interests</p><ul class="interests"><li>Statistical inference on networks</li><li>Monte Carlo methods and computational statistics</li><li>Graph algorithms and topological data analysis</li><li>Uncertainty quantification</li><li>Causal inference</li></ul></div>
+</aside>
+<div class="content">
+<nav class="tabs" aria-label="Sections"><a href="#research">Research</a><a href="#about-me">About me</a></nav>
+<div id="research" class="tab-panel">
+<section aria-labelledby="about"><h2 id="about">Overview</h2>
+<p>I am a research assistant at the Federal Reserve Board in Washington, D.C., where I conduct research on economic networks, bank supervision, and stablecoin payments.</p>
+<p>My methodological interests include statistical inference under dependence, computational inference for network models, and uncertainty quantification and causal inference with estimated data structures.</p>
+<p>I graduated from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics.</p>
+</section>
+<section aria-labelledby="pubs"><h2 id="pubs">Publications</h2>
+<ul class="papers">
+<li>
+<a class="ptitle" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
+<span class="authors">with S. Mani, M. Delaporte, B. B. O&#x27;Grady, J. R. Behrman, I. T. Elo, and R. Wong</span>
+<span class="venue">Alzheimer&#x27;s &amp; Dementia: Behavior &amp; Socioeconomics of Aging</span>
+<p class="talks">Poster: Gerontological Society of America Annual Meeting (2023)</p>
+</li>
+</ul>
+</section>
+<section aria-labelledby="wp"><h2 id="wp">Working Papers</h2>
+<ul class="papers">
+<li>
+<span class="ptitle">Collaboration Cycles: Evidence from the Federal Reserve</span>
+<span class="authors">with Anton Badev</span>
+<p class="desc">How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists&#x27; first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We establish consistency and asymptotic normality of the maximum likelihood estimator.</p>
+<p class="talks">Presented at: Econometric Society European Summer Meeting (2026, <a href="slides/collab-esmes-2026.pdf">slides</a>) · Econometric Society North American Summer Meeting (2026) · Network Science and Economics Conference (2026) · Federal Reserve System RA Conference (2026) · Federal Reserve Board Stress Testing Research Group (2026)</p>
+</li>
+<li>
+<a class="ptitle" href="man/topol-stablecoin.pdf">The Liquidity Topology of Payment Networks: Stablecoins and Monetary Policy</a>
+<span class="authors">with Anton Badev</span>
+<p class="desc">We model stablecoin payments on Tron as directed graphs, using 3.4 billion transfers worth $27 trillion. We construct measures of directed cycles and maximum circulation across filtrations of time and payment value. Inferring wallet ownership using a conservative heuristic and a CatBoost classifier, we find that approximately 6 percent and 50 percent of transfer value, respectively, could be netted. Funding savings are small under either method. Using a regression discontinuity in time, we find that nettable value rises by 32–42 percent following FOMC statements, while minutes releases show no robust response.</p>
+</li>
+<li>
+<span class="ptitle">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
+<span class="authors">with Anton Badev and David Mills</span>
+<p class="desc">Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.</p>
+</li>
+<li>
+<span class="ptitle">From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration</span>
+<span class="authors">with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis</span>
+<p class="desc">How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.</p>
+<p class="talks">Presented at: Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026) · Federal Reserve Stress Testing Program (2026, <a href="slides/measure-duration-ST-2026.pdf">slides</a>)</p>
+</li>
+</ul>
+</section>
+<section aria-labelledby="wip"><h2 id="wip">Work in Progress</h2>
+<ul class="papers">
+<li>
+<span class="ptitle">Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods</span>
+<p class="desc">A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.</p>
+</li>
+<li>
+<span class="ptitle">Consumer Complaints and Deposit Reactions</span>
+<span class="authors">with Anya Kleymenova and A. Balderamos</span>
+</li>
+</ul>
+</section>
+<section aria-labelledby="exp"><h2 id="exp">Research Experience</h2>
+<div class="rows">
+<div class="row"><span class="when">2024–present</span><div>Federal Reserve Board of Governors<span class="sub">Research Assistant, Stress Testing</span></div></div>
+<div class="row"><span class="when">2023–2024</span><div>Penn Population Studies Center<span class="sub">Research Assistant to Irma T. Elo and Jere R. Behrman</span></div></div>
+<div class="row"><span class="when">2022</span><div>Wharton Business Economics and Public Policy<span class="sub">Research Assistant to Santosh Anagol</span></div></div>
+</div>
+</section>
+<section aria-labelledby="edu"><h2 id="edu">Education</h2>
+<div class="rows">
+<div class="row"><span class="when">2020–2024</span><div>University of Pennsylvania<span class="sub">B.A. in Mathematical Economics, Minor in Statistics, magna cum laude</span><span class="sub">Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a> (advised by Jere R. Behrman and Petra E. Todd)</span></div></div>
+</div>
+</section>
+</div>
+<div id="about-me" class="tab-panel">
+<section aria-labelledby="me"><h2 id="me">About me</h2>
+<div class="personal"><div class="personal-text"><p>I grew up in Murrieta, in Southern California.</p><p>Outside of research, I train in streetlifting and weightlifting, climb, watch a lot of cinema, bake, and am learning guitar.</p></div><div class="collage"><img src="lifting.jpg" alt="Arturo doing a seated dumbbell overhead press" loading="lazy" style="object-position:50% 30%"><img src="curl.jpg" alt="Arturo doing a preacher curl" loading="lazy" style="object-position:60% 40%"><img src="climbing.jpg" alt="Arturo bouldering at a climbing gym" loading="lazy" style="object-position:50% 18%"><img src="guitar.jpg" alt="Arturo playing an acoustic guitar" loading="lazy" style="object-position:60% 62%"><img src="cheesecake.jpg" alt="A Basque cheesecake Arturo baked" loading="lazy" style="object-position:50% 50%"></div></div>
+</section>
+</div>
+<footer>Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.</footer>
+</div>
+</main>
 </body>
 </html>
