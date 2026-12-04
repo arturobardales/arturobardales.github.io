@@ -89,11 +89,10 @@ a.link-item:hover svg { color: var(--accent2); }
 section { display: grid; gap: 0.9rem; }
 h2 {
   font-family: var(--sans); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.09em; color: var(--muted); margin: 0; padding-bottom: 0.5rem;
-  background:
-    linear-gradient(var(--accent2), var(--accent2)) left bottom / 1.75rem 2px no-repeat,
-    linear-gradient(var(--rule), var(--rule)) left bottom / 100% 1px no-repeat;
+  letter-spacing: 0.09em; color: var(--muted); margin: 0;
+  display: flex; align-items: center; gap: 0.9rem;
 }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 p { margin: 0; }
 
 .papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.9rem; }
