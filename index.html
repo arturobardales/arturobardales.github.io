@@ -469,7 +469,57 @@
         grid-auto-rows: 9rem;
       }
     }
+/* Layout and typography refinements */
 
+.wrap {
+  gap: 3rem;
+}
+
+.tabs {
+  margin-bottom: -1.5rem;
+}
+
+.panel {
+  gap: 2.5rem;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+  line-height: 1.5;
+}
+
+.meta + .meta {
+  font-size: 0.82rem;
+}
+
+summary {
+  font-weight: 500;
+  color: var(--text2);
+}
+
+summary:hover {
+  color: var(--link);
+}
+
+@media (min-width: 721px) {
+  body {
+    padding-top: 4rem;
+  }
+
+  section {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
   </style>
 </head>
 
@@ -605,7 +655,7 @@
           <div class="meta">with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, D. Bravo, I. T. Elo, and R. Wong · <i>Alzheimer's &amp; Dementia: Behavior &amp; Socioeconomics of Aging</i></div>
           <div class="meta">Poster: Gerontological Society of America Annual Meeting (2023)</div>
           <details>
-            <summmary>Description</summmary>
+            <summary>Description</summary>
             <p>Latin America has the highest dementia prevalence of any world region, yet few studies compare countries within it. Using harmonized cognitive assessments (HCAP) from about 3,000 adults aged 60 to 90 in Chile and Mexico, this study examines how later life income relates to cognitive function. Higher income was linked to better cognition overall, but the benefit was concentrated at the top of the income distribution. In Chile it appeared in the top two income quintiles, and in Mexico only in the highest one. A standard continuous income measure missed much of this pattern, especially in Mexico. Differences between the two countries were not statistically significant. The findings suggest that income inequality and social protection systems such as pensions and welfare transfers matter for cognitive aging, and that researchers should use both continuous and nonlinear income measures.</p>
           </details>
         </div>
