@@ -1,256 +1,692 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLFPBZ7T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arturo Bardales</title>
-<meta name="description" content="Arturo Bardales, research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
-<link rel="canonical" href="https://arturobardales.github.io/">
-<meta property="og:title" content="Arturo Bardales">
-<meta property="og:description" content="Research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
-<meta property="og:url" content="https://arturobardales.github.io/">
-<meta property="og:image" content="https://arturobardales.github.io/headshot.jpg">
-<meta property="og:type" content="profile">
-<!-- Google Search Console: replace PASTE_VERIFICATION_CODE with the code Search Console gives you -->
-<meta name="google-site-verification" content="BWD5EqwmJPKe9A42MjdUQAOw3KW8d4BzP19ckJiYUxg" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Open+Sans:wght@400;500;600&family=Fira+Code:wght@400&display=swap">
-<style>
-:root {
-  --bg: #fbfcfd;
-  --fg: #16202a;
-  --muted: #5a6875;
-  --rule: #dfe5ea;
-  --accent: #0e006e;
-  --accent-soft: #e8e6f4;
-  --accent2: #0e006e;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
-    --accent: #a9a3f0; --accent-soft: #1d1a33; --accent2: #a9a3f0; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
-  --accent: #a9a3f0; --accent-soft: #1d1a33; --accent2: #a9a3f0; color-scheme: dark;
-}
-html { font-size: 112.5%; } /* scales every rem size; 100% = browser default */
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg); color: var(--fg);
-  font-family: var(--serif); font-size: 1.125rem; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 3.5rem 4rem;
-}
-main { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: minmax(17rem, max-content) minmax(0, 1fr); gap: 4rem; align-items: start; }
-aside { display: grid; gap: 1.6rem; }
-.content { display: grid; gap: 2.75rem; max-width: 46rem; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent2); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  <!-- =====================================================================
+       HEAD: tracking, page info, fonts, styles
+       ===================================================================== -->
 
-header { display: grid; gap: 1rem; }
-/* Rounded-square portrait. Lower --zoom shows more shirt; --focus-y moves the crop up or down. */
-.photo-frame {
-  --w: 240px; --zoom: 1.05; --focus-y: 20%;
-  width: var(--w); aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--rule); flex: none;
-}
-.photo-frame img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus-y); display: block;
-  transform: scale(var(--zoom)); transform-origin: 48% var(--focus-y);
-}
-h1 { font-family: var(--sans); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
-.role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.4; }
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLFPBZ7T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
 
-.links { display: grid; gap: 0.5rem; font-family: var(--sans); font-size: 0.92rem; }
-.link-item { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; }
-.link-item svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
-a.link-item:hover svg { color: var(--accent2); }
-.email { font-family: var(--mono); font-size: 0.86rem; color: var(--fg); user-select: all; }
-.side-label { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 0.55rem; }
-.interests { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.4; }
-.interests li { white-space: nowrap; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-section { display: grid; gap: 0.9rem; }
-h2 {
-  font-family: var(--sans); font-size: 0.84rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.12em; margin: 0 0 0.3rem;
-  color: color-mix(in srgb, var(--fg) 60%, var(--muted));
-  display: flex; align-items: center; gap: 0.6rem;
-}
-h2::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--accent); flex: none; }
-p { margin: 0; }
+  <!-- Title and description shown in browser tabs and search results -->
+  <title>Arturo Bardales</title>
+  <meta name="description" content="Arturo Bardales, research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
+  <link rel="canonical" href="https://arturobardales.github.io/">
 
-.papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.9rem; }
-.papers li { display: grid; gap: 0.2rem; min-width: 0; }
-.ptitle { font-weight: 500; font-size: 1.12rem; line-height: 1.35; }
-.authors { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
-.venue { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); font-style: italic; }
-.talks { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
-.talks a { white-space: nowrap; }
+  <!-- Preview card when the link is shared (Slack, LinkedIn, iMessage, ...) -->
+  <meta property="og:title"       content="Arturo Bardales">
+  <meta property="og:description" content="Research assistant at the Federal Reserve Board. Statistical inference on networks, MCMC, and topological data analysis.">
+  <meta property="og:url"         content="https://arturobardales.github.io/">
+  <meta property="og:image"       content="https://arturobardales.github.io/headshot.jpg">
+  <meta property="og:type"        content="profile">
 
-.desc {
-  font-size: 1rem; line-height: 1.6; margin-top: 0.3rem;
-  color: color-mix(in srgb, var(--fg) 82%, var(--bg));
-}
+  <!-- Google Search Console ownership check -->
+  <meta name="google-site-verification" content="BWD5EqwmJPKe9A42MjdUQAOw3KW8d4BzP19ckJiYUxg">
 
-.rows { display: grid; gap: 0.7rem; }
-.row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; min-width: 0; }
-.when { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
-.row > div { min-width: 0; }
-.sub { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); display: block; }
+  <!-- Font: Inter, from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 
-/* Tabs */
-.tabs { display: flex; gap: 1.75rem; font-family: var(--sans); font-size: 0.95rem; border-bottom: 1px solid var(--rule); margin-bottom: -0.75rem; }
-.tabs a { color: var(--muted); text-decoration: none; padding: 0 0 0.6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs a:hover { color: var(--fg); }
-.tabs a[aria-current="page"] { color: var(--fg); font-weight: 500; border-bottom-color: var(--accent2); }
 
-/* About me */
-.personal { display: grid; gap: 1.5rem; }
-.collage { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 12rem; gap: 0.6rem; }
-.collage img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--rule); }
-.collage img:first-child { grid-row: span 2; }
-.personal-text { display: grid; gap: 1rem; }
-.hobbies { list-style: none; padding: 0; margin: 0.25rem 0 0; display: grid; gap: 0.55rem; }
-.hobbies li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; }
-.hobbies b { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--muted); padding-top: 0.15rem; }
-figure { margin: 0; }
-figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--rule); }
-figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 0.45rem; }
+  <style>
 
-footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+    /* =================================================================
+       1. COLORS AND FONT
+       Change the look of the whole site here.
+       ================================================================= */
 
-@media (max-width: 900px) {
-  main { grid-template-columns: 1fr; gap: 2.75rem; max-width: 42rem; }
-  .interests li { white-space: normal; }
-  header { grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; }
-  .photo-frame { --w: 120px; border-radius: 10px; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
-}
-@media (max-width: 520px) {
-  html { font-size: 106.25%; }
-  body { font-size: 1.05rem; padding-block: 2rem 3rem; }
-  h1 { font-size: 1.6rem; }
-  .photo-frame { --w: 96px; }
-  .row { grid-template-columns: 1fr; gap: 0.1rem; }
-  .hobbies li { grid-template-columns: 1fr; gap: 0; }
-  .collage { grid-template-columns: 1fr 1fr; grid-auto-rows: 9rem; gap: 0.45rem; }
-}
-/* Static tab navigation; research is the default. */
-.tab-panel { display: grid; gap: 3.75rem; }
-#about-me { display: none; }
-#about-me:target { display: grid; }
-.content:has(#about-me:target) #research { display: none; }
-.tabs a[href="#research"] { color: var(--fg); font-weight: 500; border-bottom-color: var(--accent2); }
-.content:has(#about-me:target) .tabs a[href="#research"] { color: var(--muted); font-weight: 400; border-bottom-color: transparent; }
-.content:has(#about-me:target) .tabs a[href="#about-me"] { color: var(--fg); font-weight: 500; border-bottom-color: var(--accent2); }
-.tab-panel { scroll-margin-top: 5rem; }
-/* Hide the sidebar on the About me tab; keep content in its column so the tabs don't move. */
-main:has(#about-me:target) aside { display: none; }
-@media (min-width: 901px) { .content { grid-column: 2; } }
-</style>
+    :root {
+      --bg:     #ffffff;   /* page background                 */
+      --fg:     #111111;   /* main text                       */
+      --text2:  #444444;   /* abstracts, interests list       */
+      --muted:  #666666;   /* labels, authors, dates          */
+      --rule:   #e5e5e5;   /* divider lines, button outlines  */
+      --link:   #2a3fbf;   /* link color                      */
+
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* Dark mode: used automatically when the visitor's device is set to dark */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:    #121212;
+        --fg:    #ededed;
+        --text2: #c8c8c8;
+        --muted: #a0a0a0;
+        --rule:  #2c2c2c;
+        --link:  #8fa3ff;
+        color-scheme: dark;
+      }
+    }
+
+
+    /* =================================================================
+       2. PAGE BASICS
+       ================================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 5rem 1.5rem 6rem;          /* top, sides, bottom */
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 17px;                    /* base text size; most sizes below scale from it */
+      line-height: 1.55;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);   /* faint underline */
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      text-decoration-color: var(--link);                                         /* full underline on hover */
+    }
+
+    /* Outline when moving through links with the Tab key */
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* Centered column that holds everything */
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 4rem;                          /* space between header, tabs, content, footer */
+    }
+
+    /* Hidden on screen but read aloud by screen readers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+
+    /* =================================================================
+       3. HEADER: name, email, buttons, role, interests, photo
+       ================================================================= */
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;     /* text on the left, photo on the right */
+      align-items: flex-end;
+      gap: 2.5rem;
+    }
+
+    .who {
+      flex: 1 1 520px;
+      min-width: 0;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 4rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;                 /* circle; use e.g. 12px for a rounded square */
+      object-fit: cover;
+      object-position: 50% 22%;           /* which part of the photo stays in the crop */
+      display: block;
+    }
+
+    /* Email + CV + GitHub row */
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .email {
+      margin-right: 0.5rem;
+      user-select: all;                   /* one click selects the whole address */
+    }
+
+    /* Pill buttons (CV, GitHub) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 36px;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--link);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Role line and interests list */
+    .details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .role {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .interests {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .interests .label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .interests ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, max-content);   /* two columns */
+      gap: 0.25rem 2rem;
+      font-size: 0.9rem;
+      color: var(--text2);
+    }
+
+    .interests li::before {
+      content: "–";                       /* dash before each item */
+      color: var(--muted);
+      margin-right: 0.5rem;
+    }
+
+
+    /* =================================================================
+       4. TABS (Research / About me)
+       Works without JavaScript: clicking "About me" adds #about-me to
+       the URL, and the :target rules below swap which panel shows.
+       ================================================================= */
+
+    .tabs {
+      display: flex;
+      gap: 2rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: -2.5rem;             /* pull content closer to the tab bar */
+    }
+
+    .tabs a {
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 0.7rem;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;                /* sit the active underline on the bar's line */
+    }
+
+    .tabs a:hover {
+      color: var(--fg);
+    }
+
+    .panel {
+      display: grid;
+      gap: 3rem;                          /* space between sections */
+      scroll-margin-top: 4rem;
+    }
+
+    /* Default: Research shown, its tab underlined */
+    #about-me {
+      display: none;
+    }
+
+    .tabs a[href="#research"] {
+      color: var(--fg);
+      border-bottom-color: var(--fg);
+    }
+
+    /* When #about-me is in the URL: show About me, hide Research and the footer */
+    #about-me:target {
+      display: grid;
+    }
+
+    body:has(#about-me:target) #research,
+    body:has(#about-me:target) footer {
+      display: none;
+    }
+
+    body:has(#about-me:target) .tabs a[href="#research"] {
+      color: var(--muted);
+      border-bottom-color: transparent;
+    }
+
+    body:has(#about-me:target) .tabs a[href="#about-me"] {
+      color: var(--fg);
+      border-bottom-color: var(--fg);
+    }
+
+
+    /* =================================================================
+       5. SECTIONS AND PAPER LISTS
+       Each section: label on the left (200px), content on the right.
+       ================================================================= */
+
+    section {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.5rem;
+    }
+
+    /* First section sits right under the tab bar, so no extra line */
+    .panel > section:first-child {
+      border-top: 0;
+    }
+
+    h2 {
+      margin: 0;
+      padding-top: 0.15rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .list {
+      display: grid;
+      gap: 1.6rem;                        /* space between papers */
+    }
+
+    .title {
+      font-weight: 500;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Collapsible abstracts */
+    details {
+      margin-top: 0.3rem;
+    }
+
+    summary {
+      width: fit-content;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    summary:hover {
+      color: var(--fg);
+    }
+
+    details p {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text2);
+    }
+
+
+    /* =================================================================
+       6. ABOUT ME
+       ================================================================= */
+
+    .about {
+      grid-column: 2;                     /* line up with content on the Research tab */
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* Photo grid: first photo is tall, the rest fill in */
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 12rem;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .collage img:first-child {
+      grid-row: span 2;
+    }
+
+
+    /* =================================================================
+       7. FOOTER
+       ================================================================= */
+
+    footer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+    }
+
+
+    /* =================================================================
+       8. PHONES AND NARROW WINDOWS
+       ================================================================= */
+
+    @media (max-width: 720px) {
+
+      body {
+        padding-top: 3rem;
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+      }
+
+      /* Photo moves above the name */
+      header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .who {
+        flex: none;
+        width: 100%;
+      }
+
+      .photo {
+        width: 120px;
+        height: 120px;
+      }
+
+      /* Section labels go above their content */
+      section {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .about {
+        grid-column: 1;
+      }
+
+      .interests ul {
+        grid-template-columns: 1fr;
+      }
+
+      .collage {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 9rem;
+      }
+    }
+
+  </style>
 </head>
+
+
 <body>
-<main>
-<aside>
-  <header><div class="photo-frame"><img src="headshot.jpg" alt="Arturo Bardales" width="220" height="275"></div><div><h1>Arturo Bardales</h1><p class="role">Research Assistant<br>Federal Reserve Board</p></div></header>
-  <nav class="links" aria-label="Contact and links"><span class="link-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="email">artbardale@gmail.com</span></span><a class="link-item" href="cv_bardales.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV (PDF)</span></a></nav>
- <div><p class="side-label">Research interests</p><ul class="interests"><li>Statistical learning and causal inference</li><li>Network science and graph algorithms</li><li>Bayesian and computational statistics</li><li>Large-scale scientific computing</li></ul></div>
-</aside>
-<div class="content">
-<nav class="tabs" aria-label="Sections"><a href="#research">Research</a><a href="#about-me">About me</a></nav>
-<div id="research" class="tab-panel">
-<section aria-labelledby="about"><h2 id="about">Overview</h2>
-<p>I am a research assistant at the Federal Reserve Board in Washington, D.C., where I conduct research on economic networks, bank supervision, and stablecoin payments.</p>
-<p>My methodological interests include statistical inference under dependence, computational inference for network models, and uncertainty quantification and causal inference with estimated data structures.</p>
-<p>I graduated from the University of Pennsylvania in 2024 with a B.A. in Mathematical Economics and a minor in Statistics.</p>
-</section>
-<section aria-labelledby="pubs"><h2 id="pubs">Publications</h2>
-<ul class="papers">
-<li>
-<a class="ptitle" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
-<span class="authors">with S. Mani, M. Delaporte, B. B. O&#x27;Grady, J. R. Behrman, D. Bravo, I. T. Elo, and R. Wong</span>
-<span class="venue">Alzheimer&#x27;s &amp; Dementia: Behavior &amp; Socioeconomics of Aging</span>
-<p class="talks">Poster: Gerontological Society of America Annual Meeting (2023)</p>
-</li>
-</ul>
-</section>
-<section aria-labelledby="wp"><h2 id="wp">Working Papers</h2>
-<ul class="papers">
-<li>
-<a class="ptitle" href="man/topol-stablecoin.pdf">The Liquidity Topology of Payment Networks: Stablecoins and Monetary Policy</a>
-<span class="authors">with Anton Badev</span>
-<p class="desc">We model stablecoin payments on Tron as directed graphs, using 3.4 billion transfers worth $27 trillion. We construct measures of directed cycles and maximum circulation across filtrations of time and payment value. Inferring wallet ownership using a conservative heuristic and a CatBoost classifier, we find that approximately 6 percent and 50 percent of transfer value, respectively, could be netted. Funding savings are small under either method. Using a regression discontinuity in time, we find that nettable value rises by 32–42 percent following FOMC statements, while minutes releases show no robust response.</p>
-<p><a href="https://github.com/arturobardales/liquidity-topology">Replication code</a></p>
-</li>
-<li>
-<span class="ptitle">Collaboration Cycles: Evidence from the Federal Reserve</span>
-<span class="authors">with Anton Badev</span>
-<p class="desc">How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists&#x27; first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We establish consistency and asymptotic normality of the maximum likelihood estimator.</p>
-<p class="talks">Presented at: Econometric Society European Summer Meeting (2026, <a href="slides/collab-esmes-2026.pdf">slides</a>) · Econometric Society North American Summer Meeting (2026) · Network Science and Economics Conference (2026) · Federal Reserve System RA Conference (2026) · Federal Reserve Board Stress Testing Research Group (2026)</p>
-</li>
-<li>
-<span class="ptitle">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
-<span class="authors">with Anton Badev and David Mills</span>
-<p class="desc">Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.</p>
-</li>
-<li>
-<span class="ptitle">From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration</span>
-<span class="authors">with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis</span>
-<p class="desc">How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.</p>
-<p class="talks">Presented at: Bank for International Settlements (BIS), Basel Committee on Banking Supervision, Supervisory Effectiveness Conference (2026) · Federal Reserve Stress Testing Program (2026, <a href="slides/measure-duration-ST-2026.pdf">slides</a>)</p>
-</li>
-</ul>
-</section>
-<section aria-labelledby="wip"><h2 id="wip">Work in Progress</h2>
-<ul class="papers">
-<li>
-<span class="ptitle">Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods</span>
-<p class="desc">A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.</p>
-</li>
-<li>
-<span class="ptitle">Consumer Complaints and Deposit Reactions</span>
-<span class="authors">with Anya Kleymenova and A. Balderamos</span>
-</li>
-</ul>
-</section>
-<section aria-labelledby="exp"><h2 id="exp">Research Experience</h2>
-<div class="rows">
-<div class="row"><span class="when">2024–present</span><div>Federal Reserve Board of Governors<span class="sub">Research Assistant, Stress Testing</span></div></div>
-<div class="row"><span class="when">2023–2024</span><div>Penn Population Studies Center<span class="sub">Research Assistant to Irma T. Elo and Jere R. Behrman</span></div></div>
-<div class="row"><span class="when">2022</span><div>Wharton Business Economics and Public Policy<span class="sub">Research Assistant to Santosh Anagol</span></div></div>
+<div class="wrap">
+
+
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+
+  <header>
+    <div class="who">
+
+      <h1>Arturo Bardales</h1>
+
+      <div class="contact">
+        <span class="email">artbardale@gmail.com</span>
+
+        <a class="btn" href="cv_bardales.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 3v5h5M9 13h6M9 17h6"/>
+          </svg>
+          CV
+        </a>
+
+        <a class="btn" href="https://github.com/arturobardales">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="details">
+        <p class="role">Research Assistant, Federal Reserve Board</p>
+
+        <div class="interests">
+          <p class="label">Research interests</p>
+          <ul>
+            <li>Statistical learning and causal inference</li>
+            <li>Network science and graph algorithms</li>
+            <li>Bayesian and computational statistics</li>
+            <li>Large-scale scientific computing</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <img class="photo" src="headshot.jpg" alt="Arturo Bardales" width="200" height="200">
+  </header>
+
+
+  <!-- =====================================================================
+       TABS
+       ===================================================================== -->
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#about-me">About me</a>
+  </nav>
+
+
+  <!-- =====================================================================
+       RESEARCH TAB
+       To add a paper: copy one <div class="paper"> block and edit it.
+       Optional lines: a second "meta" line for talks, and <details> for
+       the abstract.
+       ===================================================================== -->
+
+  <div id="research" class="panel">
+
+
+    <!-- ---------- Working papers ---------- -->
+
+    <section aria-labelledby="h-wp">
+      <h2 id="h-wp">Working papers</h2>
+      <div class="list">
+
+        <div class="paper">
+          <a class="title" href="man/topol-stablecoin.pdf">The Liquidity Topology of Payment Networks: Stablecoins and Monetary Policy</a>
+          <div class="meta">with Anton Badev · <a href="https://github.com/arturobardales/liquidity-topology">replication code</a></div>
+          <details>
+            <summary>abstract</summary>
+            <p>We model stablecoin payments on Tron as directed graphs, using 3.4 billion transfers worth $27 trillion. We construct measures of directed cycles and maximum circulation across filtrations of time and payment value. Inferring wallet ownership using a conservative heuristic and a CatBoost classifier, we find that approximately 6 percent and 50 percent of transfer value, respectively, could be netted. Funding savings are small under either method. Using a regression discontinuity in time, we find that nettable value rises by 32–42 percent following FOMC statements, while minutes releases show no robust response.</p>
+          </details>
+        </div>
+
+        <div class="paper">
+          <span class="title">Collaboration Cycles: Evidence from the Federal Reserve</span>
+          <div class="meta">with Anton Badev</div>
+          <div class="meta">Presented at ESEM 2026 (<a href="slides/collab-esmes-2026.pdf">slides</a>) · NASM 2026 · Network Science and Economics Conference 2026 · Federal Reserve System RA Conference 2026 · FRB Stress Testing Research Group 2026</div>
+          <details>
+            <summary>abstract</summary>
+            <p>How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists' first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We establish consistency and asymptotic normality of the maximum likelihood estimator.</p>
+          </details>
+        </div>
+
+        <div class="paper">
+          <span class="title">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
+          <div class="meta">with Anton Badev and David Mills</div>
+          <details>
+            <summary>abstract</summary>
+            <p>Using all 3.4 billion USDT and USDC transfers on the Tron blockchain from 2020 to 2026, worth $27 trillion, we adapt the descriptive framework used for <a href="https://www.federalreserve.gov/econres/feds/fedwire-funds-service-payments-balances-and-available-liquidity.htm">Badev et al. 2021</a> to document payment volume, sizes, participants, timing, and balances. The network settles around the clock through prefunded balances with no intraday credit, and measured activity depends substantially on how pseudonymous addresses are grouped into owners.</p>
+          </details>
+        </div>
+
+        <div class="paper">
+          <span class="title">From Finding to Closure: Cross-Jurisdictional Evidence on the Determinants of Supervisory Measure Duration</span>
+          <div class="meta">with Anton Badev, E. Maqui, V. Orselli, and S. Palligkinis</div>
+          <div class="meta">Presented at BIS Basel Committee Supervisory Effectiveness Conference 2026 · Federal Reserve Stress Testing Program 2026 (<a href="slides/measure-duration-ST-2026.pdf">slides</a>)</div>
+          <details>
+            <summary>abstract</summary>
+            <p>How long do banking supervisory measures take to close, and why? Estimating Cox proportional hazards models for the euro area, the United Kingdom, and the United States, we find that the severity, scope, and complexity of supervisory interventions are systematically associated with closure timing, while institutional characteristics and remediation capacity matter in ways that differ across supervisory frameworks.</p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Publications ---------- -->
+
+    <section aria-labelledby="h-pub">
+      <h2 id="h-pub">Publications</h2>
+      <div class="list">
+
+        <div class="paper">
+          <a class="title" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
+          <div class="meta">with S. Mani, M. Delaporte, B. B. O'Grady, J. R. Behrman, D. Bravo, I. T. Elo, and R. Wong · <i>Alzheimer's &amp; Dementia: Behavior &amp; Socioeconomics of Aging</i></div>
+          <div class="meta">Poster: Gerontological Society of America Annual Meeting (2023)</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Work in progress ---------- -->
+
+    <section aria-labelledby="h-wip">
+      <h2 id="h-wip">Work in progress</h2>
+      <div class="list">
+
+        <div class="paper">
+          <span class="title">Bayesian Estimation of Network Formation Models with Doubly Intractable Likelihoods</span>
+          <details>
+            <summary>abstract</summary>
+            <p>A simulation study of a Bayesian estimator for exponential random graph models, implemented with double Metropolis–Hastings and a multiple-proposal outer step, analyzing its sampling distribution on synthetic networks.</p>
+          </details>
+        </div>
+
+        <div class="paper">
+          <span class="title">Consumer Complaints and Deposit Reactions</span>
+          <div class="meta">with Anya Kleymenova and A. Balderamos</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Education ---------- -->
+
+    <section aria-labelledby="h-edu">
+      <h2 id="h-edu">Education</h2>
+      <div class="list">
+
+        <div class="paper">
+          <span class="title">University of Pennsylvania, 2020–2024</span>
+          <div class="meta">B.A. in Mathematical Economics, Minor in Statistics, magna cum laude</div>
+          <div class="meta">Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a>, advised by Jere R. Behrman and Petra E. Todd</div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- =====================================================================
+       ABOUT ME TAB
+       Photos: object-position "X% Y%" moves each crop
+       (lower Y = show more of the top of the photo).
+       ===================================================================== -->
+
+  <div id="about-me" class="panel">
+    <section aria-labelledby="h-me">
+      <h2 id="h-me" class="sr-only">About me</h2>
+
+      <div class="about">
+        <p>I grew up in Murrieta, in Southern California.</p>
+        <p>Outside of research, I train in streetlifting and weightlifting, climb, watch a lot of cinema, bake, and am learning guitar.</p>
+
+        <div class="collage">
+          <img src="lifting.jpg"    alt="Arturo doing a seated dumbbell overhead press" loading="lazy" style="object-position: 50% 30%">
+          <img src="curl.jpg"       alt="Arturo doing a preacher curl"                  loading="lazy" style="object-position: 60% 40%">
+          <img src="climbing.jpg"   alt="Arturo bouldering at a climbing gym"           loading="lazy" style="object-position: 50% 18%">
+          <img src="guitar.jpg"     alt="Arturo playing an acoustic guitar"             loading="lazy" style="object-position: 60% 62%">
+          <img src="cheesecake.jpg" alt="A Basque cheesecake Arturo baked"              loading="lazy" style="object-position: 50% 50%">
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+
+  <!-- =====================================================================
+       FOOTER (shown on the Research tab only)
+       ===================================================================== -->
+
+  <footer>
+    Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.
+  </footer>
+
+
 </div>
-</section>
-<section aria-labelledby="edu"><h2 id="edu">Education</h2>
-<div class="rows">
-<div class="row"><span class="when">2020–2024</span><div>University of Pennsylvania<span class="sub">B.A. in Mathematical Economics, Minor in Statistics, magna cum laude</span><span class="sub">Honors thesis: <a href="man/penn_senior_thesis.pdf">Working Hard or Hardly Working after Retirement? A Difference in Discontinuity Analysis of the 2008 Chilean Pension Reform on Well-Being</a> (advised by Jere R. Behrman and Petra E. Todd)</span></div></div>
-</div>
-</section>
-</div>
-<div id="about-me" class="tab-panel">
-<section aria-labelledby="me"><h2 id="me">About me</h2>
-<div class="personal"><div class="personal-text"><p>I grew up in Murrieta, in Southern California.</p><p>Outside of research, I train in streetlifting and weightlifting, climb, watch a lot of cinema, bake, and am learning guitar.</p></div><div class="collage"><img src="lifting.jpg" alt="Arturo doing a seated dumbbell overhead press" loading="lazy" style="object-position:50% 30%"><img src="curl.jpg" alt="Arturo doing a preacher curl" loading="lazy" style="object-position:60% 40%"><img src="climbing.jpg" alt="Arturo bouldering at a climbing gym" loading="lazy" style="object-position:50% 18%"><img src="guitar.jpg" alt="Arturo playing an acoustic guitar" loading="lazy" style="object-position:60% 62%"><img src="cheesecake.jpg" alt="A Basque cheesecake Arturo baked" loading="lazy" style="object-position:50% 50%"></div></div>
-</section>
-</div>
-<footer>Views expressed in any work listed here are those of the authors and not necessarily those of the Federal Reserve Board or the Federal Reserve System.</footer>
-</div>
-</main>
 </body>
 </html>
