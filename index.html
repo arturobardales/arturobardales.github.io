@@ -30,9 +30,9 @@
   --fg: #16202a;
   --muted: #5a6875;
   --rule: #dfe5ea;
-  --accent: #0e006e;
-  --accent-soft: #e8e6f4;
-  --accent2: #0e006e;
+  --accent: #1f5f7a;
+  --accent-soft: #e6f0f4;
+  --accent2: #d55e00;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
@@ -40,12 +40,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
-    --accent: #a9a3f0; --accent-soft: #1d1a33; --accent2: #a9a3f0; color-scheme: dark;
+    --accent: #7fb8d0; --accent-soft: #1a2a33; --accent2: #f08a4b; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #11171c; --fg: #e3e9ee; --muted: #9aa8b4; --rule: #263039;
-  --accent: #a9a3f0; --accent-soft: #1d1a33; --accent2: #a9a3f0; color-scheme: dark;
+  --accent: #7fb8d0; --accent-soft: #1a2a33; --accent2: #f08a4b; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -88,12 +88,11 @@ a.link-item:hover svg { color: var(--accent2); }
 
 section { display: grid; gap: 0.9rem; }
 h2 {
-  font-family: var(--sans); font-size: 0.84rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.12em; margin: 0 0 0.3rem;
-  color: color-mix(in srgb, var(--fg) 60%, var(--muted));
-  display: flex; align-items: center; gap: 0.6rem;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--muted); margin: 0;
+  display: flex; align-items: center; gap: 0.9rem;
 }
-h2::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--accent); flex: none; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 p { margin: 0; }
 
 .papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.9rem; }
@@ -153,7 +152,7 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
   .collage { grid-template-columns: 1fr 1fr; grid-auto-rows: 9rem; gap: 0.45rem; }
 }
 /* Static tab navigation; research is the default. */
-.tab-panel { display: grid; gap: 3.75rem; }
+.tab-panel { display: grid; gap: 2.75rem; }
 #about-me { display: none; }
 #about-me:target { display: grid; }
 .content:has(#about-me:target) #research { display: none; }
@@ -168,7 +167,7 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
 <aside>
   <header><div class="photo-frame"><img src="headshot.jpg" alt="Arturo Bardales" width="220" height="275"></div><div><h1>Arturo Bardales</h1><p class="role">Research Assistant<br>Federal Reserve Board</p></div></header>
   <nav class="links" aria-label="Contact and links"><span class="link-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="email">artbardale@gmail.com</span></span><a class="link-item" href="cv_bardales.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV (PDF)</span></a></nav>
- <div><p class="side-label">Research interests</p><ul class="interests"><li>Statistical learning and causal inference</li><li>Network science and graph algorithms</li><li>Bayesian and computational statistics</li><li>Large-scale scientific computing</li></ul></div>
+  <div><p class="side-label">Research interests</p><ul class="interests"><li>Statistical inference on networks</li><li>Monte Carlo methods and computational statistics</li><li>Graph algorithms and topological data analysis</li><li>Uncertainty quantification</li><li>Causal inference</li></ul></div>
 </aside>
 <div class="content">
 <nav class="tabs" aria-label="Sections"><a href="#research">Research</a><a href="#about-me">About me</a></nav>
@@ -182,7 +181,7 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
 <ul class="papers">
 <li>
 <a class="ptitle" href="https://doi.org/10.1002/bsa3.70125">Cognitive Function Among Older Adults: Income Discontinuities in Chile and Mexico</a>
-<span class="authors">with S. Mani, M. Delaporte, B. B. O&#x27;Grady, J. R. Behrman, D. Bravo, I. T. Elo, and R. Wong</span>
+<span class="authors">with S. Mani, M. Delaporte, B. B. O&#x27;Grady, J. R. Behrman, I. T. Elo, and R. Wong</span>
 <span class="venue">Alzheimer&#x27;s &amp; Dementia: Behavior &amp; Socioeconomics of Aging</span>
 <p class="talks">Poster: Gerontological Society of America Annual Meeting (2023)</p>
 </li>
@@ -191,16 +190,15 @@ footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); borde
 <section aria-labelledby="wp"><h2 id="wp">Working Papers</h2>
 <ul class="papers">
 <li>
-<a class="ptitle" href="man/topol-stablecoin.pdf">The Liquidity Topology of Payment Networks: Stablecoins and Monetary Policy</a>
-<span class="authors">with Anton Badev</span>
-<p class="desc">We model stablecoin payments on Tron as directed graphs, using 3.4 billion transfers worth $27 trillion. We construct measures of directed cycles and maximum circulation across filtrations of time and payment value. Inferring wallet ownership using a conservative heuristic and a CatBoost classifier, we find that approximately 6 percent and 50 percent of transfer value, respectively, could be netted. Funding savings are small under either method. Using a regression discontinuity in time, we find that nettable value rises by 32–42 percent following FOMC statements, while minutes releases show no robust response.</p>
-<p><a href="https://github.com/arturobardales/liquidity-topology">Replication code</a></p>
-</li>
-<li>
 <span class="ptitle">Collaboration Cycles: Evidence from the Federal Reserve</span>
 <span class="authors">with Anton Badev</span>
 <p class="desc">How does research productivity respond to team size? We propose a model for how researchers allocate their research time budget for co-authored work. We explicitly model the choice of collaboration, where economists allocate research time, measured by paper count, and choose a number of co-authors, measured by degree. We examine the co-authorship network at the Federal Reserve Board of Governors, leveraging textual content of the Federal Open Market Committee (FOMC) transcripts to proxy shocks to research time budgets between 2007 and 2019. We explore the staggered timing of economists&#x27; first FOMC meetings in a difference-in-differences design and find a significant decline in research output, motivating our direct model of collaboration choice. Estimating the model, we find that less productive economists join larger teams. We establish consistency and asymptotic normality of the maximum likelihood estimator.</p>
 <p class="talks">Presented at: Econometric Society European Summer Meeting (2026, <a href="slides/collab-esmes-2026.pdf">slides</a>) · Econometric Society North American Summer Meeting (2026) · Network Science and Economics Conference (2026) · Federal Reserve System RA Conference (2026) · Federal Reserve Board Stress Testing Research Group (2026)</p>
+</li>
+<li>
+<a class="ptitle" href="man/topol-stablecoin.pdf">The Liquidity Topology of Payment Networks: Stablecoins and Monetary Policy</a>
+<span class="authors">with Anton Badev</span>
+<p class="desc">We model stablecoin payments on Tron as directed graphs, using 3.4 billion transfers worth $27 trillion. We construct measures of directed cycles and maximum circulation across filtrations of time and payment value. Inferring wallet ownership using a conservative heuristic and a CatBoost classifier, we find that approximately 6 percent and 50 percent of transfer value, respectively, could be netted. Funding savings are small under either method. Using a regression discontinuity in time, we find that nettable value rises by 32–42 percent following FOMC statements, while minutes releases show no robust response.</p>
 </li>
 <li>
 <span class="ptitle">Stablecoin Payments on Tron: Payments, Balances, and Available Liquidity</span>
